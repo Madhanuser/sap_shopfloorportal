@@ -1,0 +1,1351 @@
+/* Shop Floor Portal Custom Styles */
+
+/* Login Page Styles - Professional Red & White Theme */
+.loginPage {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 50%, #bd2130 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.loginPage::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.03)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.03)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.02)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.02)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.02)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    pointer-events: none;
+}
+
+.loginContainer {
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.logoSection {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.logoSection .sapUiIcon {
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+.loginTitle {
+    color: #ffffff;
+    margin: 15px 0 8px 0;
+    font-weight: 700;
+    font-size: 2.2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.loginSubtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    font-weight: 400;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.loginForm {
+    margin-bottom: 30px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.loginPanel {
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(220, 53, 69, 0.3);
+    background: #ffffff;
+    border: 1px solid rgba(220, 53, 69, 0.1);
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+}
+
+.loginPanel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #dc3545 0%, #c82333 50%, #bd2130 100%);
+}
+
+.loginFields {
+    padding: 40px;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.loginFields * {
+    pointer-events: auto !important;
+}
+
+.welcomeText {
+    color: #6c757d;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: 400;
+}
+
+.loginLabel {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.loginInput {
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.loginInput .sapMInputBase {
+    width: 100%;
+}
+
+.loginInput .sapMInputBaseInner {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.loginInput .sapMInputBaseInner {
+    border-radius: 12px;
+    border: 2px solid #e9ecef;
+    padding: 18px 20px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    height: 56px;
+    color: #2c3e50;
+}
+
+.loginInput .sapMInputBaseInner:focus {
+    border-color: #dc3545;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+    outline: none;
+}
+
+.loginInput .sapMInputBaseInner:hover {
+    border-color: #c82333;
+    background: #ffffff;
+}
+
+/* Placeholder styling */
+.loginInput .sapMInputBaseInner::placeholder {
+    color: #6c757d;
+    font-size: 16px;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.loginInput .sapMInputBaseInner::-webkit-input-placeholder {
+    color: #6c757d;
+    font-size: 16px;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.loginInput .sapMInputBaseInner:-moz-placeholder {
+    color: #6c757d;
+    font-size: 16px;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.loginInput .sapMInputBaseInner::-moz-placeholder {
+    color: #6c757d;
+    font-size: 16px;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.loginInput .sapMInputBaseInner:-ms-input-placeholder {
+    color: #6c757d;
+    font-size: 16px;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+/* Password field specific styling */
+.loginInput input[type="password"],
+.loginInput .sapMInputBaseInner[type="password"] {
+    color: #2c3e50 !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    letter-spacing: 3px !important;
+    font-family: "Courier New", monospace !important;
+    -webkit-text-security: disc !important;
+    text-security: disc !important;
+    background-color: #ffffff !important;
+    border: 2px solid #e9ecef !important;
+    border-radius: 12px !important;
+    padding: 20px 24px !important;
+    transition: all 0.3s ease !important;
+    line-height: 1.2 !important;
+    vertical-align: middle !important;
+    display: flex !important;
+    align-items: center !important;
+    min-height: 64px !important;
+    height: 64px !important;
+    box-sizing: border-box !important;
+}
+
+/* Password field focus state */
+.loginInput .sapMInputBaseInner[type="password"]:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.1) !important;
+    outline: none !important;
+    color: #2c3e50 !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    letter-spacing: 3px !important;
+}
+
+/* Password field hover state */
+.loginInput .sapMInputBaseInner[type="password"]:hover {
+    border-color: #dc3545 !important;
+    box-shadow: 0 4px 16px rgba(220, 53, 69, 0.15) !important;
+}
+
+/* Ensure password characters are visible */
+.loginInput .sapMInputBaseInner[type="password"]::placeholder {
+    color: #6c757d !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    letter-spacing: normal !important;
+    font-family: inherit !important;
+    -webkit-text-security: none !important;
+    text-security: none !important;
+}
+
+/* Input value styling */
+.loginInput .sapMInputBaseInner:not(:placeholder-shown) {
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+/* Override any UI5 default styling for password */
+.sapMInputBaseInner[type="password"] {
+    -webkit-text-security: disc !important;
+    text-security: disc !important;
+    font-family: "Courier New", monospace !important;
+    font-size: 18px !important;
+    letter-spacing: 3px !important;
+    color: #2c3e50 !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    vertical-align: middle !important;
+    display: flex !important;
+    align-items: center !important;
+    min-height: 64px !important;
+    height: 64px !important;
+    padding: 20px 24px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+}
+
+/* Ensure proper input display */
+.loginInput .sapMInputBaseInner {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    font-family: inherit;
+    line-height: 1.5 !important;
+    vertical-align: middle !important;
+}
+
+/* Additional password field enhancements */
+.loginInput .sapMInputBaseInner[type="password"] {
+    text-align: left !important;
+    text-indent: 0 !important;
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    box-sizing: border-box !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    line-height: 1.2 !important;
+    overflow: visible !important;
+}
+
+/* Ensure password characters are properly displayed */
+.loginInput .sapMInputBaseInner[type="password"]::value {
+    color: #2c3e50 !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    letter-spacing: 3px !important;
+    font-family: "Courier New", monospace !important;
+    -webkit-text-security: disc !important;
+    text-security: disc !important;
+}
+
+/* Force password text to be visible and properly positioned */
+.loginInput .sapMInputBaseInner[type="password"] {
+    position: relative !important;
+}
+
+.loginInput .sapMInputBaseInner[type="password"] input {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    left: 24px !important;
+    right: 24px !important;
+    height: auto !important;
+    line-height: 1.2 !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    letter-spacing: 3px !important;
+    color: #2c3e50 !important;
+    -webkit-text-security: disc !important;
+    text-security: disc !important;
+    font-family: "Courier New", monospace !important;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+}
+
+/* When password is shown as text (not hidden) */
+.loginInput .sapMInputBaseInner[type="text"] {
+    color: #2c3e50 !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    letter-spacing: 1px !important;
+    font-family: "Courier New", monospace !important;
+    -webkit-text-security: none !important;
+    text-security: none !important;
+    line-height: 1.2 !important;
+    vertical-align: middle !important;
+    padding: 20px 24px !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+}
+
+/* Password container styling */
+.passwordContainer {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.passwordContainer .sapMInputBase {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.passwordInput {
+    flex: 1;
+}
+
+.togglePasswordBtn {
+    min-width: 48px !important;
+    height: 64px !important;
+    border-radius: 12px !important;
+    background: #f8f9fa !important;
+    border: 2px solid #e9ecef !important;
+    color: #6c757d !important;
+    transition: all 0.3s ease !important;
+    flex-shrink: 0;
+}
+
+.togglePasswordBtn:hover {
+    background: #e9ecef !important;
+    border-color: #dc3545 !important;
+    color: #dc3545 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(220, 53, 69, 0.15) !important;
+}
+
+.togglePasswordBtn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.2) !important;
+}
+
+/* Remove default browser styling */
+.loginInput .sapMInputBaseInner::-webkit-outer-spin-button,
+.loginInput .sapMInputBaseInner::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.loginInput .sapMInputBaseInner[type=number] {
+    -moz-appearance: textfield;
+}
+
+.loginButton {
+    margin-top: 32px;
+    width: 100%;
+    height: 56px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    z-index: 10;
+    position: relative;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    border: none;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.loginButton:hover {
+    background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+}
+
+.loginButton:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.loginButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed !important;
+    transform: none;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.2);
+}
+
+.loginButton:enabled {
+    opacity: 1;
+    cursor: pointer !important;
+}
+
+.loginError {
+    margin: 24px 0;
+    border-radius: 8px;
+    border-left: 4px solid #dc3545;
+}
+
+.helpText {
+    color: #6c757d;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 16px;
+    font-weight: 400;
+}
+
+.loginFooter {
+    margin-top: auto;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.footerText {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    font-weight: 400;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    margin-bottom: 4px;
+}
+
+.footerSubtext {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 11px;
+    font-weight: 300;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.5px;
+}
+
+.sapMPanel {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Dashboard - Professional Red & White Theme */
+
+/* Page Header Styles */
+.sapMPageHeader {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 50%, #bd2130 100%);
+    color: white;
+    box-shadow: 0 2px 10px rgba(220, 53, 69, 0.3);
+}
+
+.sapMPageHeader .sapMBarTitle {
+    color: white;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Header Content - Logout Button */
+.sapMPageHeader .sapMBtn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.sapMPageHeader .sapMBtn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+/* Main Content Background */
+.sapMPageContent {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+}
+
+/* Panel Styles - Professional Cards */
+.sapMPanel {
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(220, 53, 69, 0.1);
+    background: #ffffff;
+    border: 1px solid rgba(220, 53, 69, 0.1);
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.sapMPanelHeader {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 16px 24px;
+    border-bottom: none;
+}
+
+.sapMPanelHeader .sapMPanelHeaderText {
+    color: white;
+    font-weight: 700;
+}
+
+/* Welcome Message Panel */
+.sapMPanel:first-child {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+}
+
+.sapMPanel:first-child .sapMPanelContent {
+    color: white;
+    padding: 20px 24px;
+}
+
+.sapMPanel:first-child .sapMText {
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Plant Selection Panel - Enhanced Design */
+.sapMPanel:nth-child(2) .sapMPanelContent {
+    padding: 32px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+/* Plant Selection Header */
+.sapMPanel:nth-child(2) .sapMPanelHeader {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.sapMPanel:nth-child(2) .sapMPanelHeader::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="plantPattern" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23plantPattern)"/></svg>');
+    opacity: 0.3;
+}
+
+/* ComboBox Styling - Enhanced */
+.sapMComboBox {
+    border-radius: 16px;
+    border: 3px solid #e9ecef;
+    background: #ffffff;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    min-height: 56px;
+}
+
+.sapMComboBox:hover {
+    border-color: #dc3545;
+    box-shadow: 0 4px 16px rgba(220, 53, 69, 0.15);
+    transform: translateY(-1px);
+}
+
+.sapMComboBox:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.1);
+    transform: translateY(-1px);
+}
+
+.sapMComboBox .sapMInputBaseInner {
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2c3e50;
+    padding: 16px 20px;
+}
+
+/* Plant Selection Layout */
+.sapUiHLayout {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 32px rgba(220, 53, 69, 0.1);
+    border: 1px solid rgba(220, 53, 69, 0.1);
+    margin-bottom: 24px;
+}
+
+/* Plant Details Card - Enhanced */
+.card {
+    background: radial-gradient(1100px 400px at 20% -10%, rgba(220,53,69,0.06), transparent 60%),
+                radial-gradient(1100px 400px at 120% 110%, rgba(220,53,69,0.05), transparent 60%),
+                linear-gradient(135deg, #ffffff 0%, #f9fbff 100%);
+    border-radius: 22px;
+    border: 1px solid rgba(220, 53, 69, 0.16);
+    padding: 36px 36px 28px 36px;
+    box-shadow: 0 16px 46px rgba(220, 53, 69, 0.16), 0 2px 8px rgba(0,0,0,0.04);
+    position: relative;
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #dc3545 0%, #ff4d6d 35%, #bd2130 100%);
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.65);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 56px rgba(220, 53, 69, 0.20), 0 6px 16px rgba(0,0,0,0.05);
+}
+
+/* Plant Details Header */
+.sapMPanel:nth-child(3) .sapMPanelHeader {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    position: relative;
+}
+
+.sapMPanel:nth-child(3) .sapMPanelHeader::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="detailsPattern" width="15" height="15" patternUnits="userSpaceOnUse"><rect x="7" y="7" width="1" height="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23detailsPattern)"/></svg>');
+    opacity: 0.2;
+}
+
+/* Object Header Styling - Enhanced */
+.sapMObjectHeader {
+    background: transparent;
+    border-bottom: 2px solid rgba(220, 53, 69, 0.1);
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.sapMObjectHeader::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, #dc3545 0%, #c82333 100%);
+}
+
+.sapMObjectHeader .sapMObjectHeaderTitle {
+    color: #1f2d3d;
+    font-weight: 800;
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+    letter-spacing: .3px;
+    background: linear-gradient(180deg, #1f2d3d 0%, #2c3e50 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sapMObjectHeader .sapMObjectHeaderIntro {
+    color: #6c757d;
+    font-weight: 600;
+    font-size: 1.1rem;
+    background: rgba(220, 53, 69, 0.05);
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 8px;
+}
+
+.sapMObjectHeader .sapUiIcon {
+    color: #0d6efd;
+    background: #eef5ff;
+    border-radius: 50%;
+    padding: 10px;
+    margin-right: 10px;
+    box-shadow: 0 4px 10px rgba(13,110,253,.2);
+}
+
+.sapMObjectHeader .sapMObjectHeaderNumber {
+    color: #dc3545;
+    font-weight: 800;
+    font-size: 1.4rem;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);
+}
+
+.sapMObjectHeader .sapMObjectHeaderNumberUnit {
+    color: #6c757d;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Object Attribute Styling - Enhanced */
+.sapMObjectAttribute {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    border-left: 4px solid #dc3545;
+    transition: all 0.3s ease;
+}
+
+.sapMObjectAttribute:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.1);
+}
+
+.sapMObjectAttribute .sapMObjectAttributeTitle {
+    color: #6c757d;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.sapMObjectAttribute .sapMObjectAttributeText {
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+/* Two-column details subtle divider */
+.card .sapUiLGrid {
+    gap: 24px;
+}
+
+.card .sapUiLGridCell + .sapUiLGridCell {
+    border-left: 1px dashed rgba(220,53,69,0.18);
+    padding-left: 24px;
+}
+
+/* Dashboard Tiles - Red Theme */
+.sapMGenericTile {
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(220, 53, 69, 0.15);
+    height: 140px;
+    margin-bottom: 16px;
+}
+
+.sapMGenericTile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(220, 53, 69, 0.25);
+}
+
+/* Grid Layout for 2x2 Tiles */
+.sapUiLGrid {
+    margin: 0;
+}
+
+.sapUiLGridCell {
+    padding: 8px;
+}
+
+/* Ensure tiles are properly sized in the new layout */
+.sapMGenericTile .sapMGTContent {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Custom Tile Colors - Red Theme */
+.tile-planned {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+}
+
+.tile-production {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+/* Tile Content Styling */
+.tile-planned .sapMGTTitle,
+.tile-planned .sapMGTSubHdrTxt,
+.tile-planned .sapMNCValue,
+.tile-planned .sapMNCScale,
+.tile-planned .sapMNCIndicator,
+.tile-planned .sapMNCLargeFont,
+.tile-production .sapMGTTitle,
+.tile-production .sapMGTSubHdrTxt,
+.tile-production .sapMNCValue,
+.tile-production .sapMNCScale,
+.tile-production .sapMNCIndicator,
+.tile-production .sapMNCLargeFont {
+    color: #ffffff !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    font-weight: 600;
+}
+
+.tile-planned .sapMGTTitle,
+.tile-production .sapMGTTitle {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.tile-planned .sapMGTSubHdrTxt,
+.tile-production .sapMGTSubHdrTxt {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.tile-planned .sapMNCValue,
+.tile-production .sapMNCValue {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Quick Actions Panel */
+.sapMPanel:last-child .sapMPanelContent {
+    padding: 24px;
+}
+
+/* Button Styles - Red Theme */
+.sapMBtn {
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sapMBtnEmphasized {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    border: none;
+    color: white;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.sapMBtnEmphasized:hover {
+    background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+}
+
+.sapMBtnTransparent {
+    background: #ffffff;
+    border: 2px solid #dc3545;
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.sapMBtnTransparent:hover {
+    background: #dc3545;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+}
+
+/* Quick Actions Panel Styling */
+.quickActionsPanel {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 8px 24px rgba(220, 53, 69, 0.12);
+    border: 1px solid rgba(220, 53, 69, 0.12);
+}
+
+.quickActionsBar {
+    gap: 12px;
+}
+
+.quickBtn {
+    min-height: 44px;
+    border-radius: 12px !important;
+    padding: 0 18px !important;
+}
+
+.quickBtnPrimary.sapMBtn {
+    background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+.quickBtnPrimary.sapMBtn:hover {
+    background: linear-gradient(135deg, #0b5ed7 0%, #0a58ca 100%);
+    transform: translateY(-1px);
+}
+
+.quickBtnOutline.sapMBtn {
+    background: #fff;
+    border: 2px solid #dc3545;
+    color: #dc3545;
+}
+
+.quickBtnOutline.sapMBtn:hover {
+    background: #dc3545;
+    color: #fff;
+}
+
+
+
+/* Footer Styling */
+.sapMPageFooter {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    padding: 16px 0;
+}
+
+.sapMPageFooter .sapMText {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* Status Text Colors - Enhanced */
+.sapUiPositiveText {
+    color: #28a745 !important;
+    font-weight: 700;
+    background: rgba(40, 167, 69, 0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border-left: 3px solid #28a745;
+    display: inline-block;
+}
+
+.sapUiCriticalText {
+    color: #ffc107 !important;
+    font-weight: 700;
+    background: rgba(255, 193, 7, 0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border-left: 3px solid #ffc107;
+    display: inline-block;
+}
+
+.sapUiNegativeText {
+    color: #dc3545 !important;
+    font-weight: 700;
+    background: rgba(220, 53, 69, 0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border-left: 3px solid #dc3545;
+    display: inline-block;
+}
+
+.sapUiMediumText {
+    color: #6c757d !important;
+    font-weight: 600;
+    background: rgba(108, 117, 125, 0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border-left: 3px solid #6c757d;
+    display: inline-block;
+}
+
+.sapUiNeutralText {
+    color: #6c757d !important;
+    font-weight: 600;
+    background: rgba(108, 117, 125, 0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border-left: 3px solid #6c757d;
+    display: inline-block;
+}
+
+/* Enhanced Label Styling */
+.sapMLabel {
+    color: #2c3e50;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Enhanced Text Styling */
+.sapMText {
+    color: #2c3e50;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* Plant Selection Status Enhancement */
+.sapUiHLayout .sapMText {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+    display: inline-block;
+    margin-top: 8px;
+}
+
+/* Professional Filter Layout - Single Row Design */
+
+/* Filter Panel Styling */
+.sapMPanel[headerText*="Filter"] {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(220, 53, 69, 0.1);
+    border: 2px solid rgba(220, 53, 69, 0.1);
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.sapMPanel[headerText*="Filter"] .sapMPanelHeader {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 16px 24px;
+    position: relative;
+}
+
+.sapMPanel[headerText*="Filter"] .sapMPanelHeader::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="filterPattern" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23filterPattern)"/></svg>');
+    opacity: 0.3;
+}
+
+.sapMPanel[headerText*="Filter"] .sapMPanelContent {
+    padding: 24px;
+}
+
+/* Filter Form Layout - Single Row */
+.sapUiForm {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+}
+
+/* Filter Grid Layout */
+.sapUiLGrid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 16px;
+    align-items: end;
+    margin: 0;
+}
+
+.sapUiLGridCell {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+}
+
+/* Filter Label Styling */
+.sapUiForm .sapMLabel {
+    color: #2c3e50;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: block;
+    text-align: left;
+}
+
+/* Filter Select Styling */
+.sapUiForm .sapMSelect,
+.sapUiForm .sapMComboBox {
+    width: 100%;
+    border-radius: 12px;
+    border: 2px solid #e9ecef;
+    background: #ffffff;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    min-height: 48px;
+}
+
+.sapUiForm .sapMSelect:hover,
+.sapUiForm .sapMComboBox:hover {
+    border-color: #dc3545;
+    box-shadow: 0 4px 16px rgba(220, 53, 69, 0.15);
+    transform: translateY(-1px);
+}
+
+.sapUiForm .sapMSelect:focus,
+.sapUiForm .sapMComboBox:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+    transform: translateY(-1px);
+}
+
+.sapUiForm .sapMSelect .sapMInputBaseInner,
+.sapUiForm .sapMComboBox .sapMInputBaseInner {
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c3e50;
+    padding: 12px 16px;
+    height: 48px;
+}
+
+/* Filter Button Styling */
+.sapUiForm .sapMBtn {
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    min-height: 48px;
+    padding: 0 24px;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    border: none;
+    color: white;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+    white-space: nowrap;
+}
+
+.sapUiForm .sapMBtn:hover {
+    background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+}
+
+.sapUiForm .sapMBtn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+/* Responsive Design for Filters */
+@media (max-width: 1200px) {
+    .sapUiLGrid {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    
+    .sapUiLGridCell {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sapUiLGrid {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .sapUiLGridCell {
+        flex: 1 1 100%;
+        min-width: 100%;
+    }
+    
+    .sapUiForm .sapMBtn {
+        width: 100%;
+        margin-top: 8px;
+    }
+}
+
+/* Enhanced SimpleForm Layout */
+.sapUiForm .sapUiFormLayout {
+    background: transparent;
+}
+
+.sapUiForm .sapUiFormContainer {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* Filter Container Enhancement */
+.sapUiForm .sapUiFormContainer .sapUiFormElement {
+    margin-bottom: 0;
+}
+
+/* Ensure proper alignment */
+.sapUiForm .sapUiFormElement .sapUiFormElementLbl {
+    text-align: left;
+    margin-bottom: 8px;
+}
+
+.sapUiForm .sapUiFormElement .sapUiFormElementContent {
+    width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sapMGenericTile {
+        margin-bottom: 16px;
+    }
+    
+    .sapMPanel {
+        margin: 8px;
+        border-radius: 12px;
+    }
+    
+    .sapMPanelHeader {
+        padding: 12px 16px;
+        font-size: 1rem;
+    }
+    
+    .sapMPanelContent {
+        padding: 16px;
+    }
+}
+
+/* Loading Animation */
+.sapMBusyIndicator {
+    color: #dc3545;
+}
+
+/* Grid Layout Improvements */
+.sapUiLGrid {
+    margin: 0;
+}
+
+.sapUiLGridCell {
+    padding: 8px;
+}
+
+/* Label Styling */
+.sapMLabel {
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Text Styling */
+.sapMText {
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+/* Footer Styles */
+.sapMPageFooter {
+    background-color: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+}
+
+/* Navigation Styles */
+.sapMBar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Form Field Styles */
+.sapMInput {
+    border-radius: 4px;
+}
+
+.sapMSelect {
+    border-radius: 4px;
+}
+
+/* Table Row Hover Effect */
+.sapMTableTBody .sapMListTblRow:hover {
+    background-color: #f8f9fa;
+}
+
+/* Success/Error Message Styles */
+.message-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.message-error {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+/* Custom Animation for Tiles */
+@keyframes tilePulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.sapMGenericTile:active {
+    animation: tilePulse 0.3s ease-in-out;
+}

@@ -1,0 +1,87 @@
+<mvc:View controllerName="SHOP_FLOORSHOP_FLOOR.controller.Login"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	
+	<Page title="{i18n>loginTitle}" showNavButton="false" class="loginPage">
+		<content>
+			<VBox class="loginContainer" alignItems="Center" justifyContent="Center">
+				
+				<!-- Logo Section -->
+				<VBox class="logoSection" alignItems="Center">
+					<core:Icon src="sap-icon://factory" size="5rem" color="#ffffff"/>
+					<Title text="Shop Floor Portal" level="H1" class="loginTitle"/>
+					<Text text="Manufacturing Operations Management" class="loginSubtitle"/>
+				</VBox>
+				
+				<!-- Login Form -->
+				<VBox class="loginForm" width="450px">
+					<Panel headerText="Access Your Account" class="loginPanel">
+						<content>
+							<VBox class="loginFields">
+								
+								<!-- Welcome Message -->
+								<Text text="Welcome back! Please sign in to your account." class="welcomeText"/>
+								
+								<!-- Employee ID Field -->
+								<Label text="Employee ID" class="loginLabel"/>
+								<Input 
+									id="employeeIdInput"
+									value="{localModel>/employeeId}"
+									placeholder="Enter your employee ID"
+									liveChange="onEmployeeIdChange"
+									class="loginInput"/>
+								
+								<!-- Password Field -->
+								<Label text="Password" class="loginLabel"/>
+								<HBox class="passwordContainer">
+									<Input 
+										id="passwordInput"
+										type="Password"
+										value="{localModel>/password}"
+										placeholder="Enter your password"
+										liveChange="onPasswordChange"
+										class="loginInput passwordInput"/>
+									<Button 
+										id="togglePasswordBtn"
+										icon="sap-icon://show"
+										type="Transparent"
+										press="onTogglePassword"
+										class="togglePasswordBtn"/>
+								</HBox>
+								
+								<!-- Error Message -->
+								<MessageStrip 
+									text="Invalid employee ID or password. Please try again."
+									type="Error"
+									visible="{localModel>/showError}"
+									class="loginError"/>
+								
+								<!-- Login Button -->
+								<Button 
+									id="loginButton"
+									text="Sign In"
+									type="Emphasized"
+									press="onLoginPress"
+									enabled="{localModel>/loginEnabled}"
+									class="loginButton"/>
+								
+								<!-- Help Text -->
+								<Text text="Need help? Contact your system administrator." class="helpText"/>
+								
+							</VBox>
+						</content>
+					</Panel>
+				</VBox>
+				
+				<!-- Footer -->
+				<VBox class="loginFooter" alignItems="Center">
+					<Text text="© 2025 Shop Floor Management System" class="footerText"/>
+					<Text text="Secure • Reliable • Efficient" class="footerSubtext"/>
+				</VBox>
+				
+			</VBox>
+		</content>
+	</Page>
+	
+</mvc:View>

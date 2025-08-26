@@ -1,0 +1,133 @@
+{
+	"_version": "1.7.0",
+	"sap.app": {
+		"id": "SHOP_FLOORSHOP_FLOOR",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"sourceTemplate": {
+			"id": "servicecatalog.connectivityComponent",
+			"version": "0.0.0"
+		},
+		"dataSources": {
+			"ZSHOPFLOORPORTAL78_SRV": {
+				"uri": "https://AZKTLDS5CP.kcloud.com:44300/sap/opu/odata/SAP/ZSHOPFLOORPORTAL78_SRV/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/ZSHOPFLOORPORTAL78_SRV/metadata.xml"
+				}
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"icons": {
+			"icon": "",
+			"favIcon": "",
+			"phone": "",
+			"phone@2": "",
+			"tablet": "",
+			"tablet@2": ""
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		},
+		"supportedThemes": [
+			"sap_hcb",
+			"sap_belize"
+		]
+	},
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "SHOP_FLOORSHOP_FLOOR.view.App",
+			"type": "XML"
+		},
+		"dependencies": {
+			"minUI5Version": "1.30.0",
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {},
+				"sap.ui.layout": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "SHOP_FLOORSHOP_FLOOR.i18n.i18n"
+				}
+			},
+			"": {
+				"dataSource": "ZSHOPFLOORPORTAL78_SRV",
+				"settings": {
+					"defaultBindingMode": "TwoWay",
+					"defaultCountMode": "Request",
+					"useBatch": false,
+					"refreshAfterChange": true
+				}
+			}
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"viewType": "XML",
+				"viewPath": "SHOP_FLOORSHOP_FLOOR.view",
+				"controlId": "app",
+				"controlAggregation": "pages",
+				"async": true,
+				"bypassed": {
+					"target": "login"
+				}
+			},
+			"routes": [
+				{
+					"pattern": "",
+					"name": "login",
+					"target": "login"
+				},
+				{
+					"pattern": "dashboard",
+					"name": "dashboard",
+					"target": "dashboard"
+				},
+				{
+					"pattern": "orders/{type}/{period}",
+					"name": "orders",
+					"target": "orders"
+				}
+			],
+			"targets": {
+				"login": {
+					"viewName": "Login",
+					"viewLevel": 1
+				},
+				"dashboard": {
+					"viewName": "Dashboard",
+					"viewLevel": 2
+				},
+				"orders": {
+					"viewName": "Orders",
+					"viewLevel": 3
+				}
+			}
+		},
+		"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				}
+			]
+		}
+	}
+}

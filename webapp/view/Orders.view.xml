@@ -1,0 +1,192 @@
+<mvc:View controllerName="SHOP_FLOORSHOP_FLOOR.controller.Orders" 
+	xmlns:mvc="sap.ui.core.mvc" 
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	displayBlock="true">
+	
+	<Page title="{i18n>ordersTitle}" 
+		showHeader="true" 
+		showNavButton="true"
+		navButtonPress="onNavBack"
+		class="sapUiSizeCompact">
+		
+		<headerContent>
+			<Button text="{i18n>backToDashboard}" 
+				type="Transparent"
+				press="onBackToDashboard"
+				icon="sap-icon://home"/>
+		</headerContent>
+		
+		<content>
+			<!-- Filter Panel -->
+			<Panel headerText="Filter Options" class="sapUiSmallMarginTop">
+				<content>
+					<l:Grid defaultSpan="XL4 L4 M6 S12" class="sapUiNoMarginTop">
+						<l:content>
+							
+							<!-- Order Type Selection -->
+							<f:SimpleForm editable="true" 
+								layout="ResponsiveGridLayout" 
+								labelSpanXL="4" 
+								labelSpanL="4" 
+								labelSpanM="4" 
+								labelSpanS="12"
+								adjustLabelSpan="false" 
+								emptySpanXL="0" 
+								emptySpanL="0" 
+								emptySpanM="0" 
+								emptySpanS="0"
+								columnsXL="2" 
+								columnsL="2" 
+								columnsM="2"
+								singleContainerFullSize="false">
+								
+								<f:content>
+									<Label text="Order Type"/>
+									<Select id="orderTypeSelect" 
+										selectedKey="{localModel>/selectedOrderType}"
+										change="onOrderTypeChange">
+										<core:Item key="planned" text="Planned Orders"/>
+										<core:Item key="production" text="Production Orders"/>
+									</Select>
+									
+									<Label text="Period"/>
+									<Select id="periodSelect" 
+										selectedKey="{localModel>/selectedPeriod}"
+										change="onPeriodChange">
+										<core:Item key="mtd" text="Month to Date"/>
+										<core:Item key="ytd" text="Year to Date"/>
+										<core:Item key="all" text="All"/>
+									</Select>
+									
+									<Label text="{i18n>monthLabel}" 
+										visible="{= ${localModel>/selectedPeriod} === 'mtd'}"/>
+									<Select id="monthSelect" 
+										selectedKey="{localModel>/selectedMonth}"
+										visible="{= ${localModel>/selectedPeriod} === 'mtd'}"
+										change="onMonthChange">
+										<core:Item key="01" text="{i18n>january}"/>
+										<core:Item key="02" text="{i18n>february}"/>
+										<core:Item key="03" text="{i18n>march}"/>
+										<core:Item key="04" text="{i18n>april}"/>
+										<core:Item key="05" text="{i18n>may}"/>
+										<core:Item key="06" text="{i18n>june}"/>
+										<core:Item key="07" text="{i18n>july}"/>
+										<core:Item key="08" text="{i18n>august}"/>
+										<core:Item key="09" text="{i18n>september}"/>
+										<core:Item key="10" text="{i18n>october}"/>
+										<core:Item key="11" text="{i18n>november}"/>
+										<core:Item key="12" text="{i18n>december}"/>
+									</Select>
+									
+									<Label text="{i18n>yearLabel}" 
+										visible="{= ${localModel>/selectedPeriod} !== 'all'}"/>
+									<Select id="yearSelect" 
+										selectedKey="{localModel>/selectedYear}"
+										visible="{= ${localModel>/selectedPeriod} !== 'all'}"
+										change="onYearChange">
+										<core:Item key="2023" text="2023"/>
+										<core:Item key="2024" text="2024"/>
+										<core:Item key="2025" text="2025"/>
+									</Select>
+									
+									<Label text="Plant"/>
+									<Select id="plantSelect" 
+										selectedKey="{localModel>/selectedPlant}"
+										items="{plantsModel>/results}"
+										change="onPlantChange">
+										<core:Item key="{plantsModel>Werks}" text="{plantsModel>Werks} - {plantsModel>Name1}"/>
+									</Select>
+									
+									<Label text=""/>
+									<Button text="{i18n>goButton}" 
+										type="Emphasized"
+										press="onLoadOrders"
+										class="sapUiSmallMarginTop"/>
+								</f:content>
+							</f:SimpleForm>
+							
+						</l:content>
+					</l:Grid>
+				</content>
+			</Panel>
+			
+			
+			
+			<!-- Orders Table -->
+			<Panel headerText="Orders Data" class="sapUiSmallMarginTop">
+				<content>
+					<Table id="ordersTable"
+						items="{ordersModel>/results}"
+						noDataText="{i18n>noDataMessage}"
+						busyIndicatorDelay="0"
+						enableBusyIndicator="true"
+						class="sapUiTinyMarginTop">
+						
+						<headerToolbar>
+							<Toolbar>
+								<Title text="Total Orders: {ordersModel>/count}" level="H2"/>
+								<ToolbarSpacer/>
+								<Button text="Refresh" 
+									type="Transparent"
+									press="onRefreshOrders"
+									icon="sap-icon://refresh"/>
+							</Toolbar>
+						</headerToolbar>
+						
+						<columns>
+							<Column>
+								<Text text="{i18n>orderNumber}"/>
+							</Column>
+							<Column>
+								<Text text="{i18n>materialNumber}"/>
+							</Column>
+							<Column>
+								<Text text="{i18n>materialDescription}"/>
+							</Column>
+							<Column>
+								<Text text="{i18n>orderQuantity}"/>
+							</Column>
+							<Column>
+								<Text text="{i18n>unit}"/>
+							</Column>
+							<Column>
+								<Text text="{i18n>plantCode}"/>
+							</Column>
+							<Column>
+								<Text text="{i18n>plantName}"/>
+							</Column>
+							<Column>
+								<Text text="{i18n>startDate}"/>
+							</Column>
+							<Column>
+								<Text text="{i18n>endDate}"/>
+							</Column>
+						</columns>
+						
+						<items>
+							<ColumnListItem>
+								<cells>
+									<Text text="{ordersModel>OrderNo}{ordersModel>Ordernumber}"/>
+									<Text text="{ordersModel>MaterialNo}{ordersModel>Materialnumber}"/>
+									<Text text="{ordersModel>MaterialDesc}{ordersModel>Materialdesc}"/>
+									<Text text="{ordersModel>OrderQuantity}{ordersModel>Orderquantity}"/>
+									<Text text="{ordersModel>Unit}{ordersModel>Unitofmeasure}"/>
+									<Text text="{ordersModel>PlantCode}{ordersModel>Plantcode}"/>
+									<Text text="{ordersModel>PlantName}{ordersModel>Plantname}"/>
+									<Text text="{ordersModel>StartDate}{ordersModel>Startdate}"/>
+									<Text text="{ordersModel>EndDate}{ordersModel>Enddate}"/>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</content>
+			</Panel>
+			
+		</content>
+		
+	</Page>
+</mvc:View>
+

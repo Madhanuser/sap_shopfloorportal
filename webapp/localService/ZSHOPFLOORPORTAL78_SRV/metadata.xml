@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx">
+  <edmx:DataServices xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" m:DataServiceVersion="2.0">
+    <Schema Namespace="ZSHOPFLOORPORTAL78_SRV" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+      
+      <!-- Login Entity Set -->
+      <EntityType Name="ZLOGIN_SHOP78Type">
+        <Key>
+          <PropertyRef Name="EMPLOYEE_ID" />
+        </Key>
+        <Property Name="EMPLOYEE_ID" Type="Edm.String" Nullable="false" MaxLength="8" />
+        <Property Name="PASSWORD" Type="Edm.String" Nullable="true" MaxLength="50" />
+        <Property Name="MESSAGE" Type="Edm.String" Nullable="true" MaxLength="100" />
+      </EntityType>
+      
+      <!-- Plant Order Entity Set -->
+      <EntityType Name="ZPLANTORDER78Type">
+        <Key>
+          <PropertyRef Name="PlantCode" />
+          <PropertyRef Name="OrderId" />
+        </Key>
+        <Property Name="PlantCode" Type="Edm.String" Nullable="false" MaxLength="4" />
+        <Property Name="OrderId" Type="Edm.String" Nullable="false" MaxLength="10" />
+        <Property Name="OrderDescription" Type="Edm.String" Nullable="true" MaxLength="100" />
+        <Property Name="Status" Type="Edm.String" Nullable="true" MaxLength="20" />
+        <Property Name="CreatedDate" Type="Edm.DateTime" Nullable="true" />
+      </EntityType>
+      
+      <!-- Production Order Entity Set -->
+      <EntityType Name="ZPRODUCTIONORDERType">
+        <Key>
+          <PropertyRef Name="ProductionOrderId" />
+        </Key>
+        <Property Name="ProductionOrderId" Type="Edm.String" Nullable="false" MaxLength="12" />
+        <Property Name="Plantcode" Type="Edm.String" Nullable="true" MaxLength="4" />
+        <Property Name="Startyear" Type="Edm.String" Nullable="true" MaxLength="4" />
+        <Property Name="Material" Type="Edm.String" Nullable="true" MaxLength="18" />
+        <Property Name="Quantity" Type="Edm.Decimal" Nullable="true" Precision="13" Scale="3" />
+        <Property Name="Unit" Type="Edm.String" Nullable="true" MaxLength="3" />
+        <Property Name="Status" Type="Edm.String" Nullable="true" MaxLength="20" />
+      </EntityType>
+      
+      <!-- Shop Plant Entity Set -->
+      <EntityType Name="ZSHOP_PLANT78Type">
+        <Key>
+          <PropertyRef Name="Werks" />
+          <PropertyRef Name="ShopId" />
+        </Key>
+        <Property Name="Werks" Type="Edm.String" Nullable="false" MaxLength="4" />
+        <Property Name="ShopId" Type="Edm.String" Nullable="false" MaxLength="4" />
+        <Property Name="ShopName" Type="Edm.String" Nullable="true" MaxLength="40" />
+        <Property Name="Description" Type="Edm.String" Nullable="true" MaxLength="100" />
+        <Property Name="Active" Type="Edm.Boolean" Nullable="true" />
+      </EntityType>
+      
+      <!-- Entity Container -->
+      <EntityContainer Name="ZSHOPFLOORPORTAL78_SRV_Entities" m:IsDefaultEntityContainer="true">
+        <EntitySet Name="ZLOGIN_SHOP78Set" EntityType="ZSHOPFLOORPORTAL78_SRV.ZLOGIN_SHOP78Type" />
+        <EntitySet Name="ZPLANTORDER78Set" EntityType="ZSHOPFLOORPORTAL78_SRV.ZPLANTORDER78Type" />
+        <EntitySet Name="ZPRODUCTIONORDERSet" EntityType="ZSHOPFLOORPORTAL78_SRV.ZPRODUCTIONORDERType" />
+        <EntitySet Name="ZSHOP_PLANT78Set" EntityType="ZSHOPFLOORPORTAL78_SRV.ZSHOP_PLANT78Type" />
+      </EntityContainer>
+      
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

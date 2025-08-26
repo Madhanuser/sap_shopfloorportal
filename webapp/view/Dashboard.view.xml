@@ -1,0 +1,210 @@
+<mvc:View controllerName="SHOP_FLOORSHOP_FLOOR.controller.Dashboard" 
+	xmlns:mvc="sap.ui.core.mvc" 
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:tnt="sap.tnt"
+	xmlns:core="sap.ui.core"
+	displayBlock="true">
+	
+	<Page title="{i18n>dashboardTitle}" 
+		showHeader="true" 
+		showNavButton="false"
+		class="sapUiSizeCompact">
+		
+		<headerContent>
+			<Button text="{i18n>logoutButton}" 
+				type="Transparent"
+				press="onLogoutPress"
+				icon="sap-icon://log"/>
+		</headerContent>
+		
+		<content>
+			<!-- Quick Actions Top -->
+			<Panel headerText="Quick Actions" class="sapUiSmallMarginTop quickActionsPanel">
+				<content>
+					<l:HorizontalLayout allowWrapping="true" class="quickActionsBar">
+						<Button text="View All Planned Orders" 
+							type="Emphasized"
+							icon="sap-icon://document-text"
+							press="onViewAllPlannedOrders"
+							class="quickBtn quickBtnPrimary sapUiTinyMarginEnd"/>
+						<Button text="View All Production Orders" 
+							type="Emphasized"
+							icon="sap-icon://factory"
+							press="onViewAllProductionOrders"
+							class="quickBtn quickBtnPrimary sapUiTinyMarginEnd"/>
+						<Button text="Plant Information" 
+							type="Transparent"
+							icon="sap-icon://building"
+							press="onViewPlantInfo"
+							class="quickBtn quickBtnOutline sapUiTinyMarginEnd"/>
+					</l:HorizontalLayout>
+				</content>
+			</Panel>
+
+			<!-- Welcome Message -->
+			<Panel class="sapUiSmallMarginTop">
+				<content>
+					<Text text="{i18n>welcomeMessage}" class="sapUiTinyMarginBottom"/>
+					<Text text="Employee ID: {localModel>/currentUser/employeeId}" 
+						class="sapUiTinyMarginTop sapUiTinyMarginBottom"/>
+				</content>
+			</Panel>
+			
+			<!-- Plant Selection -->
+			<Panel headerText="Plant Selection" class="sapUiSmallMarginTop">
+				<content>
+					<l:HorizontalLayout allowWrapping="true" class="sapUiTinyMargin">
+						<Label text="Select Plant:" class="sapUiTinyMarginEnd sapUiTinyMarginTop"/>
+						<ComboBox id="plantComboBox"
+							selectedKey="{localModel>/selectedPlant}"
+							selectionChange="onPlantSelectionChange"
+							width="200px"
+							class="sapUiTinyMarginEnd"
+							items="{plantsModel>/results}">
+							<core:Item key="{plantsModel>Werks}" text="{plantsModel>Werks} - {plantsModel>Name1}"/>
+						</ComboBox>
+						<Text text="{localModel>/plantStatus}" 
+							class="sapUiTinyMarginTop {localModel>/plantStatusColor}"/>
+					</l:HorizontalLayout>
+
+					<!-- Plant Details Card -->
+					<Panel headerText="Plant Details" class="sapUiTinyMarginTop sapUiResponsiveContentPadding"
+						visible="{= !!${localModel>/selectedPlantDetails/Werks} }">
+						<content>
+							<VBox class="sapUiSmallMargin card">
+								<ObjectHeader 
+									icon="sap-icon://building"
+									title="{localModel>/selectedPlantDetails/Name1}"
+									intro="{localModel>/selectedPlantDetails/Ort01}, {localModel>/selectedPlantDetails/Land1}"
+									number="{localModel>/selectedPlantDetails/Werks}"
+									numberUnit="Plant"/>
+
+								<l:Grid defaultSpan="L6 M6 S12" class="sapUiSmallMarginTop">
+									<l:content>
+										<VBox>
+											<ObjectAttribute title="Address" text="{localModel>/selectedPlantDetails/Stras}"/>
+											<ObjectAttribute title="Postal Code" text="{localModel>/selectedPlantDetails/Pstlz}"/>
+										</VBox>
+										<VBox>
+											<ObjectAttribute title="Factory Calendar" text="{localModel>/selectedPlantDetails/Fabkl}"/>
+											<ObjectAttribute title="Calendar Desc" text="{localModel>/selectedPlantDetails/FabklCode}"/>
+										</VBox>
+									</l:content>
+								</l:Grid>
+							</VBox>
+						</content>
+					</Panel>
+				</content>
+			</Panel>
+			
+			<!-- Dashboard Tiles - Row 1: Planned Orders -->
+			<l:Grid defaultSpan="XL6 L6 M12 S12" 
+				class="sapUiSmallMarginTop">
+				<l:content>
+					
+					<!-- Planned Orders - MTD -->
+					<GenericTile class="sapUiTinyMarginEnd sapUiTinyMarginBottom tile-planned" 
+						header="Planned Orders - MTD"
+						subheader="Month to Date"
+						press="onPlannedOrdersMTDPress"
+						frameType="OneByOne"
+						visible="{localModel>/showOrderData}">
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent 
+										value="{localModel>/plannedOrdersMTD/count}"
+										valueColor="Good"
+										indicator="Up"
+										size="M"
+										formatterValue="true"
+										truncateValueTo="4"/>
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+					
+					<!-- Planned Orders - YTD -->
+					<GenericTile class="sapUiTinyMarginEnd sapUiTinyMarginBottom tile-planned" 
+						header="Planned Orders - YTD"
+						subheader="Year to Date"
+						press="onPlannedOrdersYTDPress"
+						frameType="OneByOne"
+						visible="{localModel>/showOrderData}">
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent value="{localModel>/plannedOrdersYTD/count}" 
+										scale="Orders"
+										valueColor="Good"
+										indicator="Up"/>
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+					
+				</l:content>
+			</l:Grid>
+			
+			<!-- Dashboard Tiles - Row 2: Production Orders -->
+			<l:Grid defaultSpan="XL6 L6 M12 S12" 
+				class="sapUiSmallMarginTop">
+				<l:content>
+					
+					<!-- Production Orders - MTD -->
+					<GenericTile class="sapUiTinyMarginEnd sapUiTinyMarginBottom tile-production" 
+						header="Production Orders - MTD"
+						subheader="Month to Date"
+						press="onProductionOrdersMTDPress"
+						frameType="OneByOne"
+						visible="{localModel>/showOrderData}">
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent value="{localModel>/productionOrdersMTD/count}" 
+										scale="Orders"
+										valueColor="Critical"
+										indicator="Up"/>
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+					
+					<!-- Production Orders - YTD -->
+					<GenericTile class="sapUiTinyMarginEnd sapUiTinyMarginBottom tile-production" 
+						header="Production Orders - YTD"
+						subheader="Year to Date"
+						press="onProductionOrdersYTDPress"
+						frameType="OneByOne"
+						visible="{localModel>/showOrderData}">
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent value="{localModel>/productionOrdersYTD/count}" 
+										scale="Orders"
+										valueColor="Critical"
+										indicator="Up"/>
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+					
+				</l:content>
+			</l:Grid>
+			
+			<!-- Quick Actions bottom removed (moved to top) -->
+			
+		</content>
+		
+		<footer>
+			<Toolbar>
+				<ToolbarSpacer/>
+				<Text text="Shop Floor Portal - Production Planning Module"/>
+				<ToolbarSpacer/>
+			</Toolbar>
+		</footer>
+		
+	</Page>
+</mvc:View>
+

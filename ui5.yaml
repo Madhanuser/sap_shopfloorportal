@@ -1,0 +1,26 @@
+specVersion: '3.0'
+metadata:
+  name: shop-floor-portal
+type: application
+framework:
+  name: SAPUI5
+  version: "1.120.0"
+  libraries:
+    - name: sap.m
+    - name: sap.ui.core
+    - name: sap.ui.layout
+server:
+  customMiddleware:
+    - name: ui5-middleware-livereload
+      afterMiddleware: compression
+      configuration:
+        debug: true
+        ext: "xml,json,properties"
+        path: "webapp"
+        ui5:
+          path: "https://sdk.openui5.org/resources"
+          version: "1.120.0"
+          debug: true
+          allowlist: "localhost,127.0.0.1"
+          blocklist: ""
+          acceptRemoteConnections: true
